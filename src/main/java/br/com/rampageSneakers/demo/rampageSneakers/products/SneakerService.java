@@ -1,5 +1,8 @@
 package br.com.rampageSneakers.demo.rampageSneakers.products;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +22,6 @@ public class SneakerService {
         return toResponseDTO(savedSneaker);
     }
 
-
     private SneakerResponseDTO toResponseDTO(Sneaker sneaker) {
         return new SneakerResponseDTO(
                 sneaker.getId(),
@@ -29,6 +31,12 @@ public class SneakerService {
                 sneaker.getGender(),
                 sneaker.getType(),
                 sneaker.getShaftHeight());
+    }
+
+    public List<SneakerResponseDTO> searchAll() {
+        return sneakerRepository.findAll().stream()
+                .map(this::toResponseDTO)
+                .toList();
     }
 
 }
