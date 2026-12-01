@@ -1,11 +1,12 @@
 package br.com.rampageSneakers.demo.rampageSneakers.products;
 
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -38,5 +39,17 @@ public class SneakerService {
                 .map(this::toResponseDTO)
                 .toList();
     }
+
+    public SneakerResponseDTO getById(Long id) {
+        Sneaker sneaker = sneakerRepository.findById(id).orElseThrow(() -> new EntityNotFoundException());
+        return toResponseDTO(sneaker);
+    }
+
+	public SneakerResponseDTO updateSneaker(Long id, SneakerCreateRequestDTO dto) {
+		Sneaker sneaker = modelMapper.map(dto, Sneaker.class);
+        sneaker.setId(id);
+        sneaker = sneakerRepository.save(sneaker);
+        return toResponseDTO(sneaker);
+	}
 
 }
