@@ -10,17 +10,18 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SneakerDTO {
+    private Long id;
     @NotBlank
-    String productName;
+    private String productName;
     String productDetails;
     @Positive
-    BigDecimal productPrice;
-    String brand;
-    Gender gender;
-    String sole;
-    String material;
-    String suitableFor;
-    String type;
-    SneakerClosing sneakerClosing;
-    ShaftHeight shaftHeight;
+    private BigDecimal productPrice;
+    private String brand;
+    private Gender gender;
+    private String sole;
+    private String material;
+    private String suitableFor;
+    private String type;
+    private SneakerClosing sneakerClosing;
+    private ShaftHeight shaftHeight;
 }
