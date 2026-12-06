@@ -10,8 +10,10 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -23,24 +25,29 @@ public class SneakerController {
     private final SneakerService sneakerService;
 
     @PostMapping
-    public void register(@RequestBody @Valid SneakerCreateRequestDTO sneakerDTO) {
-        System.out.println("NOVO PRODUTO CADASTRADO: " + sneakerService.createSneaker(sneakerDTO));
-        System.out.println("====================================================================");
+    public void register(@RequestBody @Valid SneakerDTO sneakerDTO) {
+        sneakerService.createSneaker(sneakerDTO);
     }
 
     @GetMapping()
-    public List<SneakerResponseDTO> getAllSneakers() {
-        return sneakerService.searchAll();
+    public Page<SneakerDTO> getAllSneakers(@PageableDefault(size = 10) Pageable pagination) {
+        return sneakerService.searchAll(pagination);
     }
 
     @GetMapping("/{id}")
-    public SneakerResponseDTO selectById(@PathVariable Long id) {
+    public SneakerDTO selectById(@PathVariable @NotNull Long id) {
         return sneakerService.getById(id);
     }
 
     @PutMapping("/{id}")
-    public SneakerResponseDTO updateSneaker(@PathVariable @NotNull Long id, @RequestBody @Valid SneakerCreateRequestDTO dto){
-        SneakerResponseDTO updatedSneaker = sneakerService.updateSneaker(id, dto); 
-        return updatedSneaker;   
+    public SneakerDTO updateSneaker(@PathVariable @NotNull Long id,
+            @RequestBody @Valid SneakerDTO dto) {
+        SneakerDTO updatedSneaker = sneakerService.updateSneaker(id, dto);
+        return updatedSneaker;
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteSneaker(@PathVariable @NotNull Long id) {
+        sneakerService.deleteProductSneaker(id);
     }
 }
