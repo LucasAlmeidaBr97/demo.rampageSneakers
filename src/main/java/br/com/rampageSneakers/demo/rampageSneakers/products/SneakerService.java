@@ -18,6 +18,7 @@ public class SneakerService {
 
     public SneakerDTO createSneaker(SneakerDTO dto) {
         Sneaker sneaker = modelMapper.map(dto, Sneaker.class);
+        sneakerRepository.save(sneaker);
         return modelMapper.map(sneaker, SneakerDTO.class);
     }
 

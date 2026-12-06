@@ -5,10 +5,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+
+import java.net.URI;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,25 +29,29 @@ public class SneakerController {
     private final SneakerService sneakerService;
 
     @PostMapping
-    public void register(@RequestBody @Valid SneakerDTO sneakerDTO) {
-        sneakerService.createSneaker(sneakerDTO);
+    public ResponseEntity<SneakerDTO> register(@RequestBody @Valid SneakerDTO dto, UriComponentsBuilder uriBuilder) {
+        SneakerDTO sneakerDTO = sneakerService.createSneaker(dto);
+        URI address = uriBuilder.path("/sneakers/{id}").buildAndExpand(sneakerDTO.getId()).toUri();
+        return ResponseEntity.created(address).body(sneakerDTO);
     }
 
     @GetMapping()
-    public Page<SneakerDTO> getAllSneakers(@PageableDefault(size = 10) Pageable pagination) {
-        return sneakerService.searchAll(pagination);
+    public ResponseEntity<Page<SneakerDTO>> getAllSneakers(@PageableDefault(size = 10) Pageable pagination) {
+        Page<SneakerDTO> sneakers = sneakerService.searchAll(pagination);
+        return ResponseEntity.ok(sneakers);
     }
 
     @GetMapping("/{id}")
-    public SneakerDTO selectById(@PathVariable @NotNull Long id) {
-        return sneakerService.getById(id);
+    public ResponseEntity<SneakerDTO> selectById(@PathVariable @NotNull Long id) {
+        SneakerDTO sneakerDTO = sneakerService.getById(id);
+        return ResponseEntity.ok(sneakerDTO);
     }
 
     @PutMapping("/{id}")
-    public SneakerDTO updateSneaker(@PathVariable @NotNull Long id,
+    public ResponseEntity<SneakerDTO> updateSneaker(@PathVariable @NotNull Long id,
             @RequestBody @Valid SneakerDTO dto) {
         SneakerDTO updatedSneaker = sneakerService.updateSneaker(id, dto);
-        return updatedSneaker;
+        return ResponseEntity.ok(updatedSneaker);
     }
 
     @DeleteMapping("/{id}")
