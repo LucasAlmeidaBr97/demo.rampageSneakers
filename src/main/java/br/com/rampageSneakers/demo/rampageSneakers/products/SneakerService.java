@@ -1,9 +1,8 @@
 package br.com.rampageSneakers.demo.rampageSneakers.products;
 
-import java.util.List;
-
-
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -17,39 +16,31 @@ public class SneakerService {
 
     private final ModelMapper modelMapper;
 
-    public SneakerResponseDTO createSneaker(SneakerCreateRequestDTO dto) {
+    public SneakerDTO createSneaker(SneakerDTO dto) {
         Sneaker sneaker = modelMapper.map(dto, Sneaker.class);
-        Sneaker savedSneaker = sneakerRepository.save(sneaker);
-        return toResponseDTO(savedSneaker);
+        return modelMapper.map(sneaker, SneakerDTO.class);
     }
 
-    private SneakerResponseDTO toResponseDTO(Sneaker sneaker) {
-        return new SneakerResponseDTO(
-                sneaker.getId(),
-                sneaker.getProductName(),
-                sneaker.getProductPrice(),
-                sneaker.getBrand(),
-                sneaker.getGender(),
-                sneaker.getType(),
-                sneaker.getShaftHeight());
+    public Page<SneakerDTO> searchAll(Pageable pagination) {
+        return sneakerRepository
+                .findAll(pagination)
+                .map(s -> modelMapper.map(s, SneakerDTO.class));
     }
 
-    public List<SneakerResponseDTO> searchAll() {
-        return sneakerRepository.findAll().stream()
-                .map(this::toResponseDTO)
-                .toList();
-    }
-
-    public SneakerResponseDTO getById(Long id) {
+    public SneakerDTO getById(Long id) {
         Sneaker sneaker = sneakerRepository.findById(id).orElseThrow(() -> new EntityNotFoundException());
-        return toResponseDTO(sneaker);
+        return modelMapper.map(sneaker, SneakerDTO.class);
     }
 
-	public SneakerResponseDTO updateSneaker(Long id, SneakerCreateRequestDTO dto) {
-		Sneaker sneaker = modelMapper.map(dto, Sneaker.class);
+    public SneakerDTO updateSneaker(Long id, SneakerDTO dto) {
+        Sneaker sneaker = modelMapper.map(dto, Sneaker.class);
         sneaker.setId(id);
         sneaker = sneakerRepository.save(sneaker);
-        return toResponseDTO(sneaker);
-	}
+        return modelMapper.map(sneaker, SneakerDTO.class);
+    }
+
+    public void deleteProductSneaker(Long id) {
+        sneakerRepository.deleteById(id);
+    }
 
 }
