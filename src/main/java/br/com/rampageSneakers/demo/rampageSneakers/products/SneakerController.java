@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -47,7 +48,8 @@ public class SneakerController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteSneaker(@PathVariable @NotNull Long id) {
+    public ResponseEntity<Void> deleteSneaker(@PathVariable @NotNull Long id) {
         sneakerService.deleteProductSneaker(id);
+        return ResponseEntity.noContent().build();
     }
 }

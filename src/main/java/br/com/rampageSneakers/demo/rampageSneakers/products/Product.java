@@ -20,14 +20,14 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Data
 public abstract class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     private String productName;
     private String productDetails;
