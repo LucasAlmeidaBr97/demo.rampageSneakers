@@ -4,10 +4,12 @@ spring:
     url: jdbc:mysql://localhost:3306/rampage_sneakers?createDatabaseIfNotExist=true
     username: root
     password: 12345678
-
   jpa:
     show-sql: true
-  
   jackson:
     serialization:
       indent-output: true
+
+  web:
+    error:
+      include-stacktrace: never
