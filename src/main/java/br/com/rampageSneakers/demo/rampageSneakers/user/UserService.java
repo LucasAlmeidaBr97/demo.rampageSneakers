@@ -6,7 +6,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-
+import br.com.rampageSneakers.demo.rampageSneakers.config.PasswordEncryption;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -24,6 +24,8 @@ public class UserService implements UserDetailsService {
 
     public UserDataRegistration createUser(UserDataRegistration dto) {
         User user = modelMapper.map(dto, User.class);
+        String encryptedPassword = PasswordEncryption.encryptPassword(user.getPassword()); 
+        user.setPassword(encryptedPassword); 
         repository.save(user);
         return modelMapper.map(user, UserDataRegistration.class);
     }
